@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
-import logoUrl from "/logo.png";
 
 export default function SplitDoorIntro() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsOpen(true), 500);
+    const timer = setTimeout(() => setIsOpen(true), 1500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -56,7 +55,7 @@ function LeftPanel({ isOpen }: { isOpen: boolean }) {
         height: "100%",
         overflow: "hidden",
         transform: isOpen ? "translateX(-100%)" : "translateX(0)",
-        transition: "transform 1s ease-in-out",
+        transition: "transform 1.2s cubic-bezier(0.4, 0, 0.2, 1)",
         zIndex: 2,
       }}
     >
@@ -76,7 +75,7 @@ function RightPanel({ isOpen }: { isOpen: boolean }) {
         height: "100%",
         overflow: "hidden",
         transform: isOpen ? "translateX(100%)" : "translateX(0)",
-        transition: "transform 1s ease-in-out",
+        transition: "transform 1.2s cubic-bezier(0.4, 0, 0.2, 1)",
         zIndex: 2,
       }}
     >
@@ -103,11 +102,11 @@ function LogoImage({ side }: { side: "left" | "right" }) {
       }}
     >
       <img
-        src={logoUrl}
+        src="./logo.png"
         alt="Prime Talha"
         style={{
-          width: "min(95vw, 170vh)",
-          maxWidth: "1400px",
+          width: "min(85.5vw, 153vh)",
+          maxWidth: "1260px",
           height: "auto",
           objectFit: "contain",
           display: "block",
