@@ -4,7 +4,7 @@ export default function SplitDoorIntro() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsOpen(true), 1500);
+    const timer = setTimeout(() => setIsOpen(true), 1000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -16,30 +16,10 @@ export default function SplitDoorIntro() {
         background: "#000000",
         overflow: "hidden",
         position: "relative",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
       }}
     >
       <LeftPanel isOpen={isOpen} />
       <RightPanel isOpen={isOpen} />
-
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "1px",
-          height: "100%",
-          background:
-            "linear-gradient(to bottom, transparent 5%, rgba(70,0,0,0.5) 30%, rgba(140,8,8,0.25) 50%, rgba(70,0,0,0.5) 70%, transparent 95%)",
-          opacity: isOpen ? 0 : 1,
-          transition: "opacity 0.4s ease",
-          pointerEvents: "none",
-          zIndex: 10,
-        }}
-      />
     </div>
   );
 }
@@ -59,7 +39,7 @@ function LeftPanel({ isOpen }: { isOpen: boolean }) {
         zIndex: 2,
       }}
     >
-      <LogoImage side="left" />
+      <LogoFrame side="left" />
     </div>
   );
 }
@@ -79,12 +59,12 @@ function RightPanel({ isOpen }: { isOpen: boolean }) {
         zIndex: 2,
       }}
     >
-      <LogoImage side="right" />
+      <LogoFrame side="right" />
     </div>
   );
 }
 
-function LogoImage({ side }: { side: "left" | "right" }) {
+function LogoFrame({ side }: { side: "left" | "right" }) {
   const isLeft = side === "left";
 
   return (
@@ -112,8 +92,6 @@ function LogoImage({ side }: { side: "left" | "right" }) {
           display: "block",
           userSelect: "none",
           pointerEvents: "none",
-          filter:
-            "drop-shadow(0 0 60px rgba(110, 0, 0, 0.35)) drop-shadow(0 0 120px rgba(70, 0, 0, 0.2))",
         }}
         draggable={false}
       />
