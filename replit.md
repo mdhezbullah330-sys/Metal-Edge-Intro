@@ -16,6 +16,20 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### Prime Talha (artifacts/prime-talha)
+- **Type**: React + Vite web app (frontend only)
+- **Preview path**: `/`
+- **Description**: Premium "Split-Door" intro animation with gothic metal aesthetic
+- **Features**:
+  - SVG metallic silver dagger cluster at top with specular highlights
+  - "PRIME TALHA" text in Metal Mania font with crimson metallic gradient
+  - Split-door animation: panels slide apart after 0.9s delay
+  - Fine scratch/streak details in silver and crimson
+  - Pure black (#000) background
+- **No backend required** — purely frontend presentation
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
