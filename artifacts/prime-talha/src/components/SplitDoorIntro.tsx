@@ -85,27 +85,17 @@ function LogoFrame({ side }: { side: "left" | "right" }) {
         src="./logo.png"
         alt="Benja Hex"
         style={{
-          width: "min(82vw, 126vh)",
-          maxWidth: "1200px",
+          width: "min(96vw, 148vh)",
+          maxWidth: "1400px",
           height: "auto",
           objectFit: "contain",
           display: "block",
           userSelect: "none",
           pointerEvents: "none",
           transform: "translateY(-8%)",
-          /* লাল কমানো: saturate কম, brightness একটু কম, contrast ঠিকঠাক */
-          filter: "contrast(1.1) brightness(0.82) saturate(0.7)",
+          filter: "contrast(1.2) brightness(1.06) saturate(1.25)",
         }}
         draggable={false}
-      />
-      {/* কালো overlay — দরজাকে আরও dark করে */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "rgba(0, 0, 0, 0.38)",
-          pointerEvents: "none",
-        }}
       />
     </div>
   );
