@@ -43,10 +43,32 @@ export default function SplitDoorIntro() {
             "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.38) 0%, rgba(220,220,255,0.12) 35%, transparent 65%)",
           opacity: flash ? 1 : 0,
           transition: flash
-            ? "opacity 0.05s ease-in"   // snap ON instantly
-            : "opacity 0.55s ease-out",  // slow fade OFF
+            ? "opacity 0.05s ease-in"
+            : "opacity 0.55s ease-out",
           pointerEvents: "none",
           zIndex: 10,
+        }}
+      />
+
+      {/* Red crack light — vertical glow at centre seam when door splits */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "4px",
+          height: "100%",
+          background:
+            "linear-gradient(to bottom, transparent 0%, #ff1a00 15%, #ff3300 50%, #ff1a00 85%, transparent 100%)",
+          boxShadow:
+            "0 0 18px 8px rgba(255,30,0,0.7), 0 0 50px 20px rgba(200,0,0,0.35)",
+          opacity: flash ? 1 : 0,
+          transition: flash
+            ? "opacity 0.08s ease-in"   // snap on with door
+            : "opacity 1s ease-out",    // slow fade as doors open
+          pointerEvents: "none",
+          zIndex: 11,
         }}
       />
     </div>
