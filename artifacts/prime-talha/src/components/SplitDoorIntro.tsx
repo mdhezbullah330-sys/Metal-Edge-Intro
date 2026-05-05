@@ -85,7 +85,6 @@ function LogoFrame({ side }: { side: "left" | "right" }) {
         src="./logo.png"
         alt="Benja Hex"
         style={{
-          /* size: fill viewport well on all screens */
           width: "min(82vw, 126vh)",
           maxWidth: "1200px",
           height: "auto",
@@ -93,16 +92,20 @@ function LogoFrame({ side }: { side: "left" | "right" }) {
           display: "block",
           userSelect: "none",
           pointerEvents: "none",
-          /*
-           * The image is 1104×896 — text "BENJA HEX" sits in the
-           * lower 55 % of the image. Shift up so the text
-           * lands visually in the centre of the viewport.
-           */
           transform: "translateY(-8%)",
-          /* Enhance sharpness, contrast and colour pop */
-          filter: "contrast(1.2) brightness(1.06) saturate(1.25)",
+          /* লাল কমানো: saturate কম, brightness একটু কম, contrast ঠিকঠাক */
+          filter: "contrast(1.1) brightness(0.82) saturate(0.7)",
         }}
         draggable={false}
+      />
+      {/* কালো overlay — দরজাকে আরও dark করে */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "rgba(0, 0, 0, 0.38)",
+          pointerEvents: "none",
+        }}
       />
     </div>
   );
