@@ -40,7 +40,7 @@ export default function SplitDoorIntro() {
           width: "60vw",
           height: "55vh",
           background:
-            "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.82) 0%, rgba(220,220,255,0.35) 30%, transparent 70%)",
+            "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.38) 0%, rgba(220,220,255,0.12) 35%, transparent 65%)",
           opacity: flash ? 1 : 0,
           transition: flash
             ? "opacity 0.05s ease-in"   // snap ON instantly
