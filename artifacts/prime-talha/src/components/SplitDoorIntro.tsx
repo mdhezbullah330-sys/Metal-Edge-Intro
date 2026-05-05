@@ -9,8 +9,8 @@ export default function SplitDoorIntro() {
       setIsOpen(true);
       setFlash(true);
     }, 1000);
-    // fade the flash out after a short burst
-    const t2 = setTimeout(() => setFlash(false), 1300);
+    // keep flash alive through the full door slide (1200ms), then fade
+    const t2 = setTimeout(() => setFlash(false), 2300);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -63,7 +63,7 @@ export default function SplitDoorIntro() {
             "linear-gradient(to bottom, transparent 0%, #ff1a00 15%, #ff3300 50%, #ff1a00 85%, transparent 100%)",
           boxShadow:
             "0 0 18px 8px rgba(255,30,0,0.7), 0 0 50px 20px rgba(200,0,0,0.35)",
-          opacity: flash ? 1 : 0,
+          opacity: flash ? 0.9 : 0,
           transition: flash
             ? "opacity 0.08s ease-in"   // snap on with door
             : "opacity 1s ease-out",    // slow fade as doors open
