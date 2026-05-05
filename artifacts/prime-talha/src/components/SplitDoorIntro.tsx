@@ -2,10 +2,19 @@ import { useState, useEffect } from "react";
 
 export default function SplitDoorIntro() {
   const [isOpen, setIsOpen] = useState(false);
+  const [flash, setFlash] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsOpen(true), 1000);
-    return () => clearTimeout(timer);
+    const t1 = setTimeout(() => {
+      setIsOpen(true);
+      setFlash(true);
+    }, 1000);
+    // fade the flash out after a short burst
+    const t2 = setTimeout(() => setFlash(false), 1300);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, []);
 
   return (
@@ -20,6 +29,26 @@ export default function SplitDoorIntro() {
     >
       <LeftPanel isOpen={isOpen} />
       <RightPanel isOpen={isOpen} />
+
+      {/* Spike shimmer — bright white radial burst at top-centre when door opens */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "60vw",
+          height: "55vh",
+          background:
+            "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.82) 0%, rgba(220,220,255,0.35) 30%, transparent 70%)",
+          opacity: flash ? 1 : 0,
+          transition: flash
+            ? "opacity 0.05s ease-in"   // snap ON instantly
+            : "opacity 0.55s ease-out",  // slow fade OFF
+          pointerEvents: "none",
+          zIndex: 10,
+        }}
+      />
     </div>
   );
 }
