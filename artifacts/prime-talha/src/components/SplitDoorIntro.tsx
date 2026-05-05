@@ -83,15 +83,24 @@ function LogoFrame({ side }: { side: "left" | "right" }) {
     >
       <img
         src="./logo.png"
-        alt="Prime Talha"
+        alt="Benja Hex"
         style={{
-          width: "min(85.5vw, 153vh)",
-          maxWidth: "1260px",
+          /* size: fill viewport well on all screens */
+          width: "min(82vw, 126vh)",
+          maxWidth: "1200px",
           height: "auto",
           objectFit: "contain",
           display: "block",
           userSelect: "none",
           pointerEvents: "none",
+          /*
+           * The image is 1104×896 — text "BENJA HEX" sits in the
+           * lower 55 % of the image. Shift up so the text
+           * lands visually in the centre of the viewport.
+           */
+          transform: "translateY(-8%)",
+          /* Enhance sharpness, contrast and colour pop */
+          filter: "contrast(1.2) brightness(1.06) saturate(1.25)",
         }}
         draggable={false}
       />
